@@ -337,6 +337,8 @@ function renderFinalAwards(rows) {
     try {
       const st = await rpc('screen_game_state');
 
+document.body.classList.toggle('final-mode', st.finalized);
+
       setConnection('大螢幕連線正常', true);
 
       $('screenRound').textContent = st.round
