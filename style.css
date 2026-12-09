@@ -398,3 +398,30 @@ body.screen-mode .award-others {
     height: 34vh;
   }
 }
+
+/* 最終排名專屬畫面 */
+body.screen-mode.final-mode .screen-stats,
+body.screen-mode.final-mode #screenStatus,
+body.screen-mode.final-mode #distributionPanel,
+body.screen-mode.final-mode #screenResults,
+body.screen-mode.final-mode #screenTopFivePanel {
+  display: none !important;
+}
+
+body.screen-mode.final-mode #screenFinalPanel {
+  display: block !important;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+body.screen-mode.final-mode #screenFinalPanel > h2 {
+  margin: 8px 0;
+  font-size: clamp(24px, 3vw, 38px);
+}
+
+body.screen-mode.final-mode #screenFinalRanking {
+  width: 100%;
+  overflow: hidden;
+}
