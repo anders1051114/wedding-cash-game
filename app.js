@@ -6,7 +6,7 @@ const params=new URLSearchParams(location.search);
 const isHost=params.get('host')==='1';
 $('guestView').classList.toggle('hidden',isHost);
 $('hostView').classList.toggle('hidden',!isHost);
-let sb=null,hostPin='',guestName='',poller=null;
+let sb=null,hostPin='',guestName='',poller=null,lastSeenRound=0;
 const quotas=[100,50,20,10,2];
 
 function esc(v){
@@ -29,6 +29,11 @@ function resultCard(kind,title,detail,icon){
 }
 function renderGuest(st){
  $('roundTag').textContent=st.round?`第 ${st.round} 回合／共 5 回合`:'等待主持人開始';
+if(st.round && st.round !== lastSeenRound){
+  lastSeenRound = st.round;
+  $('submitGuess').disabled = false;
+  $('guessInput').value = '';
+}
  if(!guestName)return;
  $('welcome').textContent=`歡迎 ${guestName}！已成功加入遊戲`;
  $('guestWait').classList.remove('hidden');
