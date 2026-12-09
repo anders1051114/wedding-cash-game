@@ -15,3 +15,170 @@ button{border:0;border-radius:10px;padding:12px 16px;font-weight:800;cursor:poin
 /* Projector: white background with black, yellow and green accents */
 body.screen-mode{background:#fff;color:#111;min-height:100vh}body.screen-mode header,body.screen-mode footer#siteFooter{display:none}body.screen-mode main{max-width:none;margin:0;padding:0}#screenView{min-height:100vh;background:#fff}.screen-shell{max-width:1500px;min-height:100vh;margin:0 auto;padding:28px 5vw 22px;display:flex;flex-direction:column;background:#fff;color:#111}.screen-topline{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:900;letter-spacing:2px;border-bottom:3px solid #171717;padding-bottom:14px}.screen-title{text-align:center;font-size:clamp(38px,5vw,72px);font-weight:950;margin:25px 0 18px;letter-spacing:2px}.screen-subtitle{text-align:center;font-size:clamp(22px,2.4vw,34px);font-weight:800;margin:0 0 14px}.screen-waiting{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1}.screen-waiting #screenQr{padding:16px;background:#fff;border:5px solid var(--yellow);border-radius:18px}.screen-waiting #screenQr img{width:min(30vw,300px);height:auto;display:block}.screen-stats{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin:20px 0}.screen-stats>div{min-width:220px;background:#f3f3f3;border:2px solid #171717;border-radius:18px;padding:18px 28px;text-align:center}.screen-stats strong{display:block;font-size:clamp(42px,5vw,70px);line-height:1.1}.screen-stats span{display:block;font-size:18px;font-weight:800;margin-top:8px}.screen-note{text-align:center;color:#444;font-size:18px;margin:18px 0}.screen-live{flex:1}.screen-status{text-align:center;background:var(--yellow);border:3px solid #171717;border-radius:16px;padding:20px;font-size:clamp(25px,3vw,42px);font-weight:950;margin:22px 0}.screen-section{margin:24px 0}.screen-section>h2{text-align:center;font-size:clamp(25px,3vw,38px);margin:14px 0 20px}.distribution-bars{max-width:1000px;margin:0 auto;display:grid;gap:12px}.dist-row{display:grid;grid-template-columns:100px 1fr 90px;gap:14px;align-items:center;font-size:clamp(18px,2vw,26px);font-weight:900}.dist-track{height:25px;background:#eee;border:1px solid #bbb;border-radius:20px;overflow:hidden}.dist-fill{height:100%;background:var(--yellow);border-right:2px solid #171717;border-radius:20px}.dist-count{text-align:right}.screen-answer-label{text-align:center;font-size:24px;font-weight:900}.screen-answer{display:flex;align-items:baseline;justify-content:center;gap:12px;margin:4px 0 24px;color:#111}.screen-answer strong{font-size:clamp(64px,9vw,120px);font-weight:1000;color:#111}.screen-answer span{font-size:30px;font-weight:900}.screen-name-columns{display:grid;grid-template-columns:1fr 1fr;gap:24px}.screen-name-columns>div{border:2px solid #171717;border-radius:16px;padding:14px;background:#fff}.screen-name-columns>div:first-child{border-top:10px solid var(--green)}.screen-name-columns>div:last-child{border-top:10px solid var(--yellow)}.screen-name-columns h2{text-align:center;font-size:clamp(21px,2.3vw,30px);margin:6px 0 14px}.name-list{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.name-chip{padding:10px 16px;border-radius:999px;background:#f1f1f1;border:1px solid #ccc;font-size:clamp(17px,1.8vw,24px);font-weight:900}.name-chip.exact{background:var(--pale-green);border-color:var(--green);color:#145b2c}.name-chip.closest{background:var(--pale-yellow);border-color:#d1a900}.screen-footer{text-align:center;margin-top:auto;padding-top:25px;color:#555;font-size:15px;letter-spacing:1px}.screen-tie{background:var(--pale-yellow);border:2px solid #d1a900;border-radius:12px;padding:12px;text-align:center;font-size:20px;font-weight:900;margin-top:18px}
 @media(max-width:700px){.panel{padding:18px}main{margin:14px auto}.answer-row{display:block}.answer-row button{width:100%;margin-top:8px}.screen-shell{padding:18px 14px}.screen-name-columns{grid-template-columns:1fr}.screen-stats>div{min-width:140px;flex:1}.dist-row{grid-template-columns:70px 1fr 60px;gap:8px}.screen-waiting #screenQr img{width:220px}}
+
+/* ==================================
+   三回合遊戲新版樣式
+   ================================== */
+
+/* 賓客手機成績 */
+#guestScorePanel {
+  margin-top: 22px;
+  background: #fffdf2;
+  border: 2px solid var(--yellow);
+}
+
+#guestScorePanel h3 {
+  color: #171717;
+}
+
+#guestLastDistance,
+#guestTotalDistance,
+#guestTemporaryRank {
+  color: var(--green);
+  font-weight: 900;
+  font-size: 17px;
+}
+
+#guestHistory table {
+  min-width: 360px;
+}
+
+#guestHistory th,
+#guestHistory td {
+  text-align: center;
+}
+
+/* 大螢幕匿名作答分布 */
+.distribution-bars {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  gap: 15px;
+}
+
+.distribution-row {
+  display: grid;
+  gap: 7px;
+}
+
+.distribution-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(18px, 2vw, 27px);
+  font-weight: 900;
+}
+
+.distribution-track {
+  width: 100%;
+  height: 26px;
+  background: #eeeeea;
+  border: 1px solid #aaa;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.distribution-fill {
+  height: 100%;
+  min-width: 3px;
+  background: var(--yellow);
+  border-right: 2px solid #171717;
+  border-radius: 20px;
+  transition: width .4s ease;
+}
+
+/* 大螢幕前五名與最終排行榜 */
+#screenTopFive,
+#screenFinalRanking {
+  max-width: 1050px;
+  margin: 0 auto;
+  background: #fff;
+  border: 2px solid #171717;
+  border-radius: 15px;
+  overflow-x: auto;
+}
+
+#screenTopFive table,
+#screenFinalRanking table {
+  min-width: 450px;
+  font-size: clamp(18px, 2vw, 25px);
+}
+
+#screenTopFive th,
+#screenFinalRanking th {
+  background: #f3d34a;
+  color: #171717;
+  font-weight: 900;
+}
+
+#screenTopFive td,
+#screenFinalRanking td {
+  padding: 13px 16px;
+  font-weight: 800;
+}
+
+#screenTopFive tbody tr:first-child td {
+  background: #e8f5eb;
+  font-weight: 950;
+}
+
+#screenFinalRanking tbody tr:first-child td {
+  background: #fff8d9;
+  font-weight: 950;
+}
+
+/* 大螢幕答案及作答人數 */
+.screen-answer {
+  background: #fff8d9;
+  border: 3px solid #171717;
+  border-radius: 18px;
+  padding: 15px;
+}
+
+.screen-answer strong {
+  color: var(--green);
+}
+
+.screen-status {
+  color: #171717;
+}
+
+/* 等待加入 QR Code */
+#screenQr {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#screenQr img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* 手機版 */
+@media (max-width: 700px) {
+  #guestScorePanel {
+    padding: 13px;
+  }
+
+  #guestHistory table {
+    font-size: 12px;
+  }
+
+  .distribution-label {
+    font-size: 16px;
+  }
+
+  .distribution-track {
+    height: 20px;
+  }
+
+  #screenTopFive table,
+  #screenFinalRanking table {
+    font-size: 15px;
+  }
+
+  .screen-answer {
+    padding: 10px;
+  }
+}
