@@ -182,3 +182,55 @@ body.screen-mode{background:#fff;color:#111;min-height:100vh}body.screen-mode he
     padding: 10px;
   }
 }
+/* 大螢幕：固定 16:9 橫式畫面，不允許頁面捲動 */
+body.screen-mode {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden !important;
+  background: #fff;
+}
+
+body.screen-mode #screenView {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body.screen-mode .screen-shell {
+  width: min(100vw, 177.7778vh);
+  height: min(100vh, 56.25vw);
+  aspect-ratio: 16 / 9;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  overflow: hidden !important;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+body.screen-mode .screen-shell * {
+  box-sizing: border-box;
+}
+
+body.screen-mode #screenLive {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden !important;
+}
+
+body.screen-mode .screen-section {
+  max-height: 100%;
+  overflow: hidden !important;
+}
+
+body.screen-mode::-webkit-scrollbar,
+body.screen-mode #screenView::-webkit-scrollbar {
+  display: none;
+}
