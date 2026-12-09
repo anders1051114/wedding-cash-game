@@ -296,7 +296,43 @@
     if (!names || !names.length) return '<p>無</p>';
     return names.map(n => `<span class="name-chip">${esc(n)}</span>`).join('');
   }
+function renderFinalAwards(rows) {
+  if (!rows || !rows.length) return '<p>尚無排名資料</p>';
 
+  const medal = {
+    1: { icon: '🥇', title: '冠軍', className: 'gold' },
+    2: { icon: '🥈', title: '亞軍', className: 'silver' },
+    3: { icon: '🥉', title: '季軍', className: 'bronze' }
+  };
+
+  const podiumRows = rows.filter(r => r.rank <= 3);
+  const otherRows = rows.filter(r => r.rank > 3);
+
+  const podiumHTML = podiumRows.map(r => {
+    const m = medal[r.rank] || medal[3];
+
+    return `
+      <div class="award-card ${m.className}">
+        <div class="award-medal">${m.icon}</div>
+        <div class="award-title">${m.title}</div>
+        <div class="award-name">${esc(r.name)}</div>
+        <div class="award-distance">總相差 ${r.total_distance}</div>
+      </div>
+    `;
+  }).join('');
+
+  const otherHTML = otherRows.length
+    ? `<div class="award-others">
+        <h3>其他得獎名次</h3>
+        ${renderTableRanking(otherRows)}
+      </div>`
+    : '';
+
+  return `
+    <div class="award-stage">${podiumHTML}</div>
+    ${otherHTML}
+  `;
+}
   async function refreshScreen() {
     try {
       const st = await rpc('screen_game_state');
@@ -356,7 +392,7 @@
 
       // 第三回合公布後顯示最終排名
       $('screenFinalPanel').classList.toggle('hidden', !st.finalized);
-      $('screenFinalRanking').innerHTML = renderTableRanking(st.final_ranking);
+      $('screenFinalRanking').innerHTML = renderFinalAwards(st.final_ranking);
     } catch (e) {
       setConnection('大螢幕連線異常');
       console.error(e);
