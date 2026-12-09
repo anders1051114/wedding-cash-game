@@ -553,6 +553,33 @@
       alert(e.message || '重新開始失敗');
     }
   };
+  // 主持人公布最終排名
+  const publishFinalBtn = $('publishFinalBtn');
 
+  if (publishFinalBtn) {
+    publishFinalBtn.onclick = async () => {
+      const confirmed = confirm(
+        '確定要公布三回合的最終排名嗎？公布後大螢幕將顯示冠軍、亞軍及季軍。'
+      );
+
+      if (!confirmed) return;
+
+      publishFinalBtn.disabled = true;
+
+      try {
+        await rpc('host_publish_final', {
+          p_pin: hostPin
+        });
+
+        alert('最終排名已公布！');
+
+        await refreshHost();
+      } catch (e) {
+        alert(e.message || '公布最終排名失敗，請確認第三回合已完成。');
+      } finally {
+        publishFinalBtn.disabled = false;
+      }
+    };
+  }
   init();
 })();
