@@ -1,0 +1,89 @@
+
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>聽聲音猜鈔票｜婚禮互動遊戲</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<header><div><strong>聽聲音猜鈔票</strong><small>婚禮互動遊戲</small></div><span id="connection">正在連線…</span></header>
+<main>
+<section id="guestView" class="panel">
+<div class="tag" id="roundTag">等待主持人開始</div>
+<h1>聽聲音猜鈔票</h1>
+<p class="muted">輸入遊戲名稱加入，依照主持人指示作答。</p>
+<div id="joinBox">
+<label>你的遊戲名稱</label>
+<input id="guestName" maxlength="20" placeholder="例如：小明">
+<button class="green full" id="joinBtn">加入遊戲</button>
+</div>
+<div id="guestWait" class="hidden">
+<h2 id="welcome"></h2>
+<div class="rules">
+<h3>五回合晉級規則</h3>
+<div class="rule-row"><span>第一回合</span><b>前 100 名</b></div>
+<div class="rule-row"><span>第二回合</span><b>前 50 名</b></div>
+<div class="rule-row"><span>第三回合</span><b>前 20 名</b></div>
+<div class="rule-row"><span>第四回合</span><b>前 10 名</b></div>
+<div class="rule-row"><span>第五回合</span><b>選出前 2 名</b></div>
+<h3>勝負判定方式</h3>
+<ol>
+<li>猜中正確張數者優先。</li>
+<li>沒有人猜中時，取最接近正確答案者。</li>
+<li>晉級名額遇到同距離，進行加賽。</li>
+<li>未晉級者淘汰，不能參加後續回合。</li>
+</ol>
+</div>
+<div id="guestStatus" class="notice center">等待主持人開始遊戲</div>
+<div id="answerBox" class="hidden">
+<h2 id="answerTitle">請輸入猜測張數</h2>
+<label>你猜有幾張鈔票？</label>
+<input id="guessInput" type="number" min="0" step="1" placeholder="輸入張數">
+<button id="submitGuess" class="primary full">送出答案</button>
+</div>
+<div id="guestResult" class="hidden"></div>
+</div>
+</section>
+<section id="hostView" class="hidden">
+<div class="panel">
+<div class="row between"><h1>主持人後台</h1><span class="tag">管理模式</span></div>
+<div id="hostLogin">
+<p class="muted">請輸入主持人密碼。</p>
+<label>主持人密碼</label><input id="hostPin" type="password" inputmode="numeric" placeholder="輸入主持人密碼">
+<button id="hostLoginBtn" class="dark">進入後台</button>
+</div>
+<div id="hostControls" class="hidden">
+<div class="row between"><div><div class="muted">目前回合</div><div class="big" id="hostRound">尚未開始</div></div><div><div class="muted">參賽人數</div><div class="big" id="hostCount">0</div></div></div>
+<p id="hostMessage" class="notice">請準備開始遊戲。</p>
+<div class="row wrap">
+<button id="startRound" class="green">開始／開放下一回合</button>
+<button id="stopRound" class="dark">停止收集</button>
+</div>
+<div class="row wrap answer-row">
+<div class="grow"><label>實際鈔票張數</label><input id="correctCount" type="number" min="0" step="1" placeholder="輸入正確張數"></div>
+<button id="revealBtn" class="primary">公布答案並選出晉級者</button>
+</div>
+<div id="tieBox" class="hidden notice">
+<h3>晉級名額同距離，請完成加賽</h3>
+<p>勾選加賽後要晉級的賓客：</p><div id="tieChoices"></div>
+<button id="resolveTie" class="green">確認加賽晉級名單</button>
+</div>
+<div class="rules">
+<h3>賓客掃描加入 QR Code</h3>
+<div id="qrcode"></div><p class="muted center" id="publicUrl"></p>
+</div>
+<h2>本回合排名</h2><div id="ranking" class="table-wrap">尚未公布結果。</div>
+<h2>參賽者名單</h2><div id="players" class="table-wrap">尚無參賽者。</div>
+</div>
+</div>
+</section>
+</main>
+<footer>WEDDING GAME · GOOD LUCK</footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
