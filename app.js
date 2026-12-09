@@ -411,6 +411,31 @@ $('resolveTie').onclick=async()=>{
   alert(e.message);
  }
 };
+$('resetGame').onclick = async () => {
+  const confirmed = confirm(
+    '確定要重新開始整場遊戲嗎？\n\n這會清空所有賓客姓名、三回合答案、分數及排名，且無法復原。\n\n所有賓客都必須重新掃描 QR Code 加入。'
+  );
 
+  if (!confirmed) return;
+
+  const doubleConfirm = confirm('再次確認：確定清空全部參賽資料，重新開始一場新遊戲？');
+  if (!doubleConfirm) return;
+
+  try {
+    await rpc('host_reset_game', { p_pin: hostPin });
+
+    guestName = '';
+    localStorage.removeItem('cash_guest_name');
+
+    $('hostMessage').textContent = '遊戲已完整重置，等待賓客重新加入。';
+    $('correctCount').value = '';
+
+    alert('遊戲已重新開始！請賓客重新掃描 QR Code 加入。');
+
+    await refreshHost();
+  } catch (e) {
+    alert(e.message || '重新開始失敗，請稍後再試。');
+  }
+};
 init();
 })();
