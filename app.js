@@ -393,6 +393,8 @@ function renderFinalAwards(rows) {
 
     // 最終排名公布後，隱藏其他內容，讓頒獎台完整顯示
     $('distributionPanel').classList.toggle('hidden', st.finalized);
+$('screenStatus').classList.toggle('hidden', st.finalized);
+document.querySelector('.screen-stats').classList.toggle('hidden', st.finalized);
     $('screenResults').classList.toggle('hidden', st.finalized);
     $('screenFinalPanel').classList.toggle('hidden', !st.finalized);
     $('screenFinalRanking').innerHTML = renderFinalAwards(st.final_ranking);
