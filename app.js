@@ -383,16 +383,20 @@ function renderFinalAwards(rows) {
         $('closestNames').innerHTML = renderNames(st.closest_names);
       }
 
-      // 前五名
-      $('screenTopFivePanel').classList.toggle(
-        'hidden',
-        !st.top_five || st.top_five.length === 0
-      );
-      $('screenTopFive').innerHTML = renderTableRanking(st.top_five);
 
-      // 第三回合公布後顯示最終排名
-      $('screenFinalPanel').classList.toggle('hidden', !st.finalized);
-      $('screenFinalRanking').innerHTML = renderFinalAwards(st.final_ranking);
+    // 前五名
+    $('screenTopFivePanel').classList.toggle(
+      'hidden',
+      !st.top_five || st.top_five.length === 0 || st.finalized
+    );
+    $('screenTopFive').innerHTML = renderTableRanking(st.top_five);
+
+    // 最終排名公布後，隱藏其他內容，讓頒獎台完整顯示
+    $('distributionPanel').classList.toggle('hidden', st.finalized);
+    $('screenResults').classList.toggle('hidden', st.finalized);
+    $('screenFinalPanel').classList.toggle('hidden', !st.finalized);
+    $('screenFinalRanking').innerHTML = renderFinalAwards(st.final_ranking);
+
     } catch (e) {
       setConnection('大螢幕連線異常');
       console.error(e);
