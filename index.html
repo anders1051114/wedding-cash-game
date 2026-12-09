@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="zh-Hant">
 <head>
@@ -10,79 +9,105 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body>
-<header><div><strong>聽聲音猜鈔票</strong><small>婚禮互動遊戲</small></div><span id="connection">正在連線…</span></header>
-<main>
+<header id="siteHeader"><div><strong>聽聲音猜鈔票</strong><small>婚禮互動遊戲</small></div><span id="connection">正在連線…</span></header>
+<main id="appMain">
 <section id="guestView" class="panel">
-<div class="tag" id="roundTag">等待主持人開始</div>
-<h1>聽聲音猜鈔票</h1>
-<p class="muted">輸入遊戲名稱加入，依照主持人指示作答。</p>
-<div id="joinBox">
-<label>你的遊戲名稱</label>
-<input id="guestName" maxlength="20" placeholder="例如：小明">
-<button class="green full" id="joinBtn">加入遊戲</button>
-</div>
-<div id="guestWait" class="hidden">
-<h2 id="welcome"></h2>
-<div class="rules">
-<h3>五回合晉級規則</h3>
-<div class="rule-row"><span>第一回合</span><b>前 100 名</b></div>
-<div class="rule-row"><span>第二回合</span><b>前 50 名</b></div>
-<div class="rule-row"><span>第三回合</span><b>前 20 名</b></div>
-<div class="rule-row"><span>第四回合</span><b>前 10 名</b></div>
-<div class="rule-row"><span>第五回合</span><b>選出前 2 名</b></div>
-<h3>勝負判定方式</h3>
-<ol>
-<li>猜中正確張數者優先。</li>
-<li>沒有人猜中時，取最接近正確答案者。</li>
-<li>晉級名額遇到同距離，進行加賽。</li>
-<li>未晉級者淘汰，不能參加後續回合。</li>
-</ol>
-</div>
-<div id="guestStatus" class="notice center">等待主持人開始遊戲</div>
-<div id="answerBox" class="hidden">
-<h2 id="answerTitle">請輸入猜測張數</h2>
-<label>你猜有幾張鈔票？</label>
-<input id="guessInput" type="number" min="0" step="1" placeholder="輸入張數">
-<button id="submitGuess" class="primary full">送出答案</button>
-</div>
-<div id="guestResult" class="hidden"></div>
-</div>
+  <div class="tag" id="roundTag">等待主持人開始</div>
+  <h1>聽聲音猜鈔票</h1>
+  <p class="muted" id="guestIntroText">請先輸入遊戲名稱，閱讀遊戲規則，等待主持人開始。</p>
+  <div id="joinBox">
+    <label for="guestName">你的遊戲名稱</label>
+    <input id="guestName" maxlength="20" placeholder="例如：小明" autocomplete="nickname">
+    <button class="green full" id="joinBtn">加入遊戲</button>
+  </div>
+  <div id="rulesBox" class="rules">
+    <h3>五回合晉級規則</h3>
+    <div class="rule-row"><span>第一回合</span><b>前 100 名</b></div>
+    <div class="rule-row"><span>第二回合</span><b>前 50 名</b></div>
+    <div class="rule-row"><span>第三回合</span><b>前 20 名</b></div>
+    <div class="rule-row"><span>第四回合</span><b>前 10 名</b></div>
+    <div class="rule-row"><span>第五回合</span><b>選出前 2 名</b></div>
+    <h3>勝負判定方式</h3>
+    <ol>
+      <li>猜中正確張數者優先。</li>
+      <li>沒有人猜中時，取最接近正確答案者。</li>
+      <li>晉級名額遇到同距離，進行加賽。</li>
+      <li>未晉級者淘汰，不能參加後續回合。</li>
+    </ol>
+  </div>
+  <div id="guestWait" class="hidden">
+    <h2 id="welcome"></h2>
+    <div id="guestStatus" class="notice center">等待主持人開始遊戲</div>
+    <div id="answerBox" class="hidden">
+      <h2 id="answerTitle">請輸入猜測張數</h2>
+      <label for="guessInput">你猜有幾張鈔票？</label>
+      <input id="guessInput" type="number" min="0" step="1" inputmode="numeric" placeholder="輸入張數">
+      <button id="submitGuess" class="primary full">送出答案</button>
+    </div>
+    <div id="guestResult" class="hidden"></div>
+  </div>
 </section>
+
 <section id="hostView" class="hidden">
-<div class="panel">
-<div class="row between"><h1>主持人後台</h1><span class="tag">管理模式</span></div>
-<div id="hostLogin">
-<p class="muted">請輸入主持人密碼。</p>
-<label>主持人密碼</label><input id="hostPin" type="password" inputmode="numeric" placeholder="輸入主持人密碼">
-<button id="hostLoginBtn" class="dark">進入後台</button>
-</div>
-<div id="hostControls" class="hidden">
-<div class="row between"><div><div class="muted">目前回合</div><div class="big" id="hostRound">尚未開始</div></div><div><div class="muted">參賽人數</div><div class="big" id="hostCount">0</div></div></div>
-<p id="hostMessage" class="notice">請準備開始遊戲。</p>
-<div class="row wrap">
-<button id="startRound" class="green">開始／開放下一回合</button>
-<button id="stopRound" class="dark">停止收集</button>
-</div>
-<div class="row wrap answer-row">
-<div class="grow"><label>實際鈔票張數</label><input id="correctCount" type="number" min="0" step="1" placeholder="輸入正確張數"></div>
-<button id="revealBtn" class="primary">公布答案並選出晉級者</button>
-</div>
-<div id="tieBox" class="hidden notice">
-<h3>晉級名額同距離，請完成加賽</h3>
-<p>勾選加賽後要晉級的賓客：</p><div id="tieChoices"></div>
-<button id="resolveTie" class="green">確認加賽晉級名單</button>
-</div>
-<div class="rules">
-<h3>賓客掃描加入 QR Code</h3>
-<div id="qrcode"></div><p class="muted center" id="publicUrl"></p>
-</div>
-<h2>本回合排名</h2><div id="ranking" class="table-wrap">尚未公布結果。</div>
-<h2>參賽者名單</h2><div id="players" class="table-wrap">尚無參賽者。</div>
-</div>
-</div>
+  <div class="panel">
+    <div class="row between"><h1>主持人後台</h1><span class="tag">管理模式</span></div>
+    <div id="hostLogin">
+      <p class="muted">請輸入主持人密碼。</p>
+      <label for="hostPin">主持人密碼</label><input id="hostPin" type="password" inputmode="numeric" placeholder="輸入主持人密碼">
+      <button id="hostLoginBtn" class="dark">進入後台</button>
+    </div>
+    <div id="hostControls" class="hidden">
+      <div class="row between"><div><div class="muted">目前回合</div><div class="big" id="hostRound">尚未開始</div></div><div><div class="muted">參賽人數</div><div class="big" id="hostCount">0</div></div></div>
+      <p id="hostMessage" class="notice">請準備開始遊戲。</p>
+      <div class="row wrap"><button id="startRound" class="green">開始／開放下一回合</button><button id="stopRound" class="dark">停止收集</button></div>
+      <div class="row wrap answer-row">
+        <div class="grow"><label for="correctCount">實際鈔票張數</label><input id="correctCount" type="number" min="0" step="1" placeholder="輸入正確張數"></div>
+        <button id="revealBtn" class="primary">公布答案並選出晉級者</button>
+      </div>
+      <div id="tieBox" class="hidden notice"><h3>晉級名額同距離，請完成加賽</h3><p>勾選加賽後要晉級的賓客：</p><div id="tieChoices"></div><button id="resolveTie" class="green">確認加賽晉級名單</button></div>
+      <div class="rules"><h3>賓客掃描加入 QR Code</h3><div id="qrcode"></div><p class="muted center" id="publicUrl"></p><p class="center"><a id="screenLink" href="?screen=1" target="_blank" rel="noopener">開啟大螢幕直播畫面</a></p></div>
+      <h2>本回合排名</h2><div id="ranking" class="table-wrap">尚未公布結果。</div>
+      <h2>參賽者名單</h2><div id="players" class="table-wrap">尚無參賽者。</div>
+    </div>
+  </div>
+</section>
+
+<section id="screenView" class="hidden">
+  <div class="screen-shell">
+    <div class="screen-topline"><span>WEDDING GAME</span><span id="screenRound">等待賓客加入</span></div>
+    <h1 class="screen-title">聽聲音猜鈔票</h1>
+    <div id="screenWaiting" class="screen-waiting">
+      <p class="screen-subtitle">掃描 QR Code 加入遊戲</p>
+      <div id="screenQr"></div>
+      <div class="screen-stats"><div><strong id="screenPlayers">0</strong><span>參賽人數</span></div></div>
+      <p class="screen-note">請使用手機掃描 QR Code，輸入名稱並閱讀遊戲規則。</p>
+    </div>
+    <div id="screenLive" class="hidden">
+      <div class="screen-stats">
+        <div><strong id="screenPlayersLive">0</strong><span>本回合參賽人數</span></div>
+        <div><strong id="screenAnswered">0</strong><span>已完成作答</span></div>
+      </div>
+      <div id="screenStatus" class="screen-status">等待主持人開始</div>
+      <section id="distributionPanel" class="screen-section hidden">
+        <h2>賓客猜測分布</h2>
+        <div id="distributionBars" class="distribution-bars"></div>
+      </section>
+      <section id="screenResults" class="screen-section hidden">
+        <div class="screen-answer-label">正確答案</div>
+        <div class="screen-answer"><strong id="screenCorrect">—</strong><span>張</span></div>
+        <div class="screen-name-columns">
+          <div><h2>猜中答案的賓客</h2><div id="exactNames" class="name-list"></div></div>
+          <div><h2>最接近答案的賓客</h2><div id="closestNames" class="name-list"></div></div>
+        </div>
+        <div id="screenTieNote" class="screen-note hidden">晉級名額遇到同距離，主持人正在處理加賽。</div>
+        <section id="qualifiedPanel" class="screen-section hidden"><h2>本回合晉級名單</h2><div id="qualifiedNames" class="name-list"></div></section>
+      </section>
+    </div>
+    <div class="screen-footer">請依照主持人指示進行遊戲</div>
+  </div>
 </section>
 </main>
-<footer>WEDDING GAME · GOOD LUCK</footer>
+<footer id="siteFooter">WEDDING GAME · GOOD LUCK</footer>
 <script src="config.js"></script>
 <script src="app.js"></script>
 </body>
