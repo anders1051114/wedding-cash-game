@@ -60,6 +60,11 @@
       <div class="row between"><div><div class="muted">目前回合</div><div class="big" id="hostRound">尚未開始</div></div><div><div class="muted">參賽人數</div><div class="big" id="hostCount">0</div></div></div>
       <p id="hostMessage" class="notice">請準備開始遊戲。</p>
       <div class="row wrap"><button id="startRound" class="green">開始／開放下一回合</button><button id="stopRound" class="dark">停止收集</button></div>
+      <div class="row wrap" style="margin-top:12px">
+  <button id="resetGame" class="full" style="background:#b83232;color:white">
+    ↻ 重新開始遊戲（清空所有賓客與成績）
+  </button>
+</div>
       <div class="row wrap answer-row">
         <div class="grow"><label for="correctCount">實際鈔票張數</label><input id="correctCount" type="number" min="0" step="1" placeholder="輸入正確張數"></div>
         <button id="revealBtn" class="primary">公布答案並選出晉級者</button>
