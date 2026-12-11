@@ -425,3 +425,100 @@ body.screen-mode.final-mode #screenFinalRanking {
   width: 100%;
   overflow: hidden;
 }
+/* ===== 賓客迎賓氣球 ===== */
+
+.balloon-lobby {
+  width: 100%;
+  margin: 15px auto;
+  text-align: center;
+}
+
+.balloon-heading {
+  font-size: 22px;
+  font-weight: 900;
+  margin-bottom: 15px;
+}
+
+.balloon-heading strong {
+  color: #4e9467;
+  margin-left: 12px;
+}
+
+.balloon-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  padding: 12px;
+  max-height: 42vh;
+  overflow-y: auto;
+}
+
+.guest-balloon {
+  position: relative;
+  width: 105px;
+  height: 125px;
+  border-radius: 50% 50% 45% 45%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  color: #222;
+  font-size: 17px;
+  font-weight: 900;
+  text-align: center;
+  overflow-wrap: anywhere;
+  box-shadow: inset -8px -8px 15px #00000015,
+              inset 5px 5px 12px #ffffff90,
+              0 5px 10px #00000012;
+  animation: balloonFloat 3s ease-in-out infinite alternate,
+             balloonPop .5s ease-out;
+}
+
+.guest-balloon::after {
+  content: "";
+  position: absolute;
+  bottom: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 14px solid currentColor;
+  opacity: .65;
+}
+
+.guest-balloon.yellow {
+  background: #f8df72;
+  color: #b99a32;
+}
+
+.guest-balloon.green {
+  background: #9bd6a8;
+  color: #4e9467;
+}
+
+.guest-balloon.blue {
+  background: #a9d9ef;
+  color: #5799b5;
+}
+
+.guest-balloon.pink {
+  background: #f3b8c8;
+  color: #c47b91;
+}
+
+.guest-balloon.purple {
+  background: #d0b9ee;
+  color: #9576b9;
+}
+
+@keyframes balloonFloat {
+  from { transform: translateY(0) rotate(-3deg); }
+  to { transform: translateY(-12px) rotate(3deg); }
+}
+
+@keyframes balloonPop {
+  from { transform: scale(0); opacity: 0; }
+  to { opacity: 1; }
+}
