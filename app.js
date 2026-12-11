@@ -333,10 +333,42 @@ function renderFinalAwards(rows) {
     ${otherHTML}
   `;
 }
+  let shownBalloonNames = new Set();
+  let previousPlayerCount = 0;
+
+function renderLobbyBalloons(names) {
+  const container = $('balloonContainer');
+  const count = $('balloonCount');
+  const lobby = $('balloonLobby');
+
+  if (!container || !count || !lobby) return;
+
+  count.textContent = names.length;
+  lobby.classList.toggle('hidden', names.length === 0);
+
+  names.forEach((name, index) => {
+    if (shownBalloonNames.has(name)) return;
+
+    shownBalloonNames.add(name);
+
+    const balloon = document.createElement('div');
+    balloon.className = 'guest-balloon';
+    balloon.textContent = name;
+
+    const colors = ['yellow', 'green', 'blue', 'pink', 'purple'];
+    balloon.classList.add(colors[index % colors.length]);
+
+    container.appendChild(balloon);
+  });
+}
   async function refreshScreen() {
     try {
       const st = await rpc('screen_game_state');
-
+if (st.round === 0 && previousPlayerCount > st.player_count) {
+    shownBalloonNames.clear();
+  $('balloonContainer').innerHTML = '';
+}
+previousPlayerCount = st.player_count;
 document.body.classList.toggle('final-mode', st.finalized);
 
       setConnection('大螢幕連線正常', true);
@@ -346,6 +378,11 @@ document.body.classList.toggle('final-mode', st.finalized);
         : '等待賓客加入';
 
       $('screenPlayers').textContent = st.player_count;
+      renderLobbyBalloons(st.player_names || []);
+$('balloonLobby').classList.toggle(
+  'hidden',
+  st.round !== 0 || st.finalized
+);
       $('screenPlayersLive').textContent = st.player_count;
       $('screenAnswered').textContent = st.answered_count;
 
