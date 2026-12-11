@@ -451,7 +451,7 @@ $('balloonLobby').classList.toggle(
           : '等待主持人操作';
 
       // 保留匿名作答分布
-      $('distributionPanel').classList.remove('hidden');
+      $('distributionPanel').classList.toggle('hidden', st.active);
       renderDistribution(st.distribution);
 
       // 公布答案後顯示姓名與差距
