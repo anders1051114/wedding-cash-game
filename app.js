@@ -493,22 +493,31 @@ document.querySelector('.screen-stats').classList.toggle('hidden', st.finalized)
   }
 
   // 賓客加入
-  $('joinBtn').onclick = async () => {
-    const name = $('guestName').value.trim();
+$('joinBtn').onclick = async () => {
+  const name = $('guestName').value.trim();
 
-    if (!name) return alert('請輸入遊戲名稱');
+  if (!name) return alert('請輸入遊戲名稱');
 
-    try {
-      await rpc('join_game', { p_name: name });
+  try {
+    const state = await rpc('guest_game_state', { p_name: null });
 
-      guestName = name;
-      localStorage.setItem('cash_guest_name', name);
-
-      await startPolling();
-    } catch (e) {
-      alert(e.message || '加入失敗，請稍後再試。');
+    if (state.round !== 0) {
+      $('guestStatus').textContent = '遊戲已開始，目前停止開放加入。';
+      $('joinBox').classList.add('hidden');
+      return;
     }
-  };
+
+    await rpc('join_game', { p_name: name });
+
+    guestName = name;
+    localStorage.setItem('cash_guest_name', name);
+
+    await startPolling();
+
+  } catch (e) {
+    alert(e.message || '加入失敗，請稍後再試。');
+  }
+};
 
   // 賓客送出答案
   $('submitGuess').onclick = async () => {
