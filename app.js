@@ -451,7 +451,7 @@ $('balloonLobby').classList.toggle(
           : '等待主持人操作';
 
       // 保留匿名作答分布
-      $('distributionPanel').classList.toggle('hidden', st.active);
+      $('distributionPanel').classList.toggle('hidden', st.active || st.revealed || st.finalized);
       renderDistribution(st.distribution);
 
       // 公布答案後顯示姓名與差距
@@ -472,7 +472,7 @@ $('balloonLobby').classList.toggle(
     $('screenTopFive').innerHTML = renderTableRanking(st.top_five, true, true);
 
     // 最終排名公布後，隱藏其他內容，讓頒獎台完整顯示
-    $('distributionPanel').classList.toggle('hidden', st.active || st.finalized);
+    $('distributionPanel').classList.toggle('hidden', st.active || st.revealed || st.finalized);
 $('screenStatus').classList.toggle('hidden', st.finalized);
 document.querySelector('.screen-stats').classList.toggle('hidden', st.finalized);
     $('screenResults').classList.toggle('hidden', st.finalized);
