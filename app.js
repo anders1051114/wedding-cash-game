@@ -193,28 +193,64 @@
     }
   }
 
-  function renderTableRanking(rows, showRank = true) {
-    if (!rows || !rows.length) return '尚無排名資料。';
+  let previousDisplayedRanks = new Map();
 
-    return `<table>
-      <thead>
-        <tr>
-          ${showRank ? '<th>排名</th>' : ''}
-          <th>賓客</th>
-          <th>累積相差數</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${rows.map(p => `
-          <tr>
-            ${showRank ? `<td>${p.rank}</td>` : ''}
-            <td>${esc(p.name)}</td>
-            <td>${p.total_distance} 張</td>
-          </tr>
-        `).join('')}
-      </tbody>
-    </table>`;
+function renderTableRanking(rows, showRank = true, trackChanges = false) {
+  if (!rows || !rows.length) return '尚無排名資料。';
+
+  const currentNames = new Set(rows.map(p => p.name));
+
+  const html = rows.map(p => {
+    const rank = Number(p.rank);
+    const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : '';
+    const oldRank = previousDisplayedRanks.get(p.name);
+
+    let movement = '';
+
+    if (trackChanges && oldRank !== undefined) {
+      if (rank < oldRank) {
+        movement = `<span class="rank-up">↑ 上升 ${oldRank - rank} 名</span>`;
+      } else if (rank > oldRank) {
+        movement = `<span class="rank-down">↓ 下降 ${rank - oldRank} 名</span>`;
+      }
+    } else if (trackChanges && oldRank === undefined && previousDisplayedRanks.size > 0) {
+      movement = `<span class="rank-new">新進榜</span>`;
+    }
+
+    const rankDisplay = showRank
+      ? `<td class="rank-cell">${medal || rank}</td>`
+      : '';
+
+    return `
+      <tr class="${rank === 1 ? 'rank-first' : rank === 2 ? 'rank-second' : rank === 3 ? 'rank-third' : ''}">
+        ${rankDisplay}
+        <td class="rank-name">${esc(p.name)} ${movement}</td>
+        <td>${p.total_distance} 張</td>
+      </tr>
+    `;
+  }).join('');
+
+  if (trackChanges) {
+    previousDisplayedRanks.forEach((value, name) => {
+      if (!currentNames.has(name)) previousDisplayedRanks.delete(name);
+    });
+
+    rows.forEach(p => {
+      previousDisplayedRanks.set(p.name, Number(p.rank));
+    });
   }
+
+  return `<table>
+    <thead>
+      <tr>
+        ${showRank ? '<th>排名</th>' : ''}
+        <th>賓客</th>
+        <th>累積差距數</th>
+      </tr>
+    </thead>
+    <tbody>${html}</tbody>
+  </table>`;
+}
 
   async function refreshHost() {
     if (!hostPin) return;
@@ -433,7 +469,7 @@ $('balloonLobby').classList.toggle(
       'hidden',
       !st.top_five || st.top_five.length === 0 || st.finalized
     );
-    $('screenTopFive').innerHTML = renderTableRanking(st.top_five);
+    $('screenTopFive').innerHTML = renderTableRanking(st.top_five, true, true);
 
     // 最終排名公布後，隱藏其他內容，讓頒獎台完整顯示
     $('distributionPanel').classList.toggle('hidden', st.finalized);
