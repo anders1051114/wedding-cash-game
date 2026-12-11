@@ -364,7 +364,7 @@ function renderLobbyBalloons(names) {
   async function refreshScreen() {
     try {
       const st = await rpc('screen_game_state');
-if (st.round === 0 && previousPlayerCount > st.player_count) {
+if (st.round === 0 && st.player_count === 0 && shownBalloonNames.size > 0) {
     shownBalloonNames.clear();
   $('balloonContainer').innerHTML = '';
 }
