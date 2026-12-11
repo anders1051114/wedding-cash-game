@@ -346,18 +346,30 @@ function renderFinalAwards(rows) {
     3: { icon: '🥉', title: '季軍', className: 'bronze' }
   };
 
-  const podiumRows = rows.filter(r => r.rank <= 3);
-  const otherRows = rows.filter(r => r.rank > 3);
+  // 依名次分組，同名次玩家放在同一張獎牌卡
+  const podiumGroups = [1, 2, 3]
+    .map(rank => ({
+      rank,
+      players: rows.filter(r => Number(r.rank) === rank)
+    }))
+    .filter(group => group.players.length > 0);
 
-  const podiumHTML = podiumRows.map(r => {
-    const m = medal[r.rank] || medal[3];
+  const otherRows = rows.filter(r => Number(r.rank) > 3);
+
+  const podiumHTML = podiumGroups.map(group => {
+    const m = medal[group.rank];
+    const distance = group.players[0].total_distance;
+
+    const namesHTML = group.players
+      .map(p => esc(p.name))
+      .join('<br>');
 
     return `
       <div class="award-card ${m.className}">
         <div class="award-medal">${m.icon}</div>
         <div class="award-title">${m.title}</div>
-        <div class="award-name">${esc(r.name)}</div>
-        <div class="award-distance">總相差 ${r.total_distance}</div>
+        <div class="award-name">${namesHTML}</div>
+        <div class="award-distance">總相差 ${distance} 張</div>
       </div>
     `;
   }).join('');
