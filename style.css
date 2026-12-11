@@ -522,3 +522,74 @@ body.screen-mode.final-mode #screenFinalRanking {
   from { transform: scale(0); opacity: 0; }
   to { opacity: 1; }
 }
+/* ==============================
+   每回合暫時排名動畫
+================================ */
+
+/* 第一名：金牌 */
+.rank-first {
+  background: #fff4c2;
+  font-weight: 900;
+  animation: rankHighlight 1s ease;
+}
+
+.rank-first .rank-name {
+  font-size: 1.35em;
+  font-weight: 900;
+  color: #a87900;
+}
+
+/* 第二名：銀牌 */
+.rank-second {
+  background: #f0f0f0;
+  font-weight: 800;
+}
+
+/* 第三名：銅牌 */
+.rank-third {
+  background: #fbe5d5;
+  font-weight: 800;
+}
+
+/* 排名上升 */
+.rank-up {
+  display: inline-block;
+  color: #16834a;
+  font-size: 0.85em;
+  font-weight: 900;
+  margin-left: 8px;
+  animation: rankMove 0.6s ease;
+}
+
+/* 排名下降 */
+.rank-down {
+  display: inline-block;
+  color: #d04444;
+  font-size: 0.85em;
+  font-weight: 900;
+  margin-left: 8px;
+  animation: rankMove 0.6s ease;
+}
+
+/* 新進榜 */
+.rank-new {
+  display: inline-block;
+  color: #1769aa;
+  font-size: 0.85em;
+  font-weight: 900;
+  margin-left: 8px;
+  animation: rankMove 0.6s ease;
+}
+
+/* 第一名亮起效果 */
+@keyframes rankHighlight {
+  0% { transform: scale(0.96); opacity: 0.5; }
+  60% { transform: scale(1.03); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* 排名變動效果 */
+@keyframes rankMove {
+  0% { transform: translateY(8px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
