@@ -176,12 +176,17 @@
       setConnection('連線正常', true);
 
       if (guestName) {
-        renderGuest(st);
-      } else {
-        $('roundTag').textContent = st.round
-          ? `第 ${st.round} 回合／共 3 回合`
-          : '等待主持人開始';
-      }
+  renderGuest(st);
+} else {
+  if (st.round !== 0) {
+    $('joinBox').classList.add('hidden');
+    $('guestWait').classList.remove('hidden');
+    $('welcome').textContent = '遊戲已開始';
+    $('guestStatus').textContent = '目前停止開放加入，請洽詢主持人。';
+  } else {
+    $('roundTag').textContent = '等待主持人開始';
+  }
+}
     } catch (e) {
       setConnection('連線異常');
       console.error(e);
